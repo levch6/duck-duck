@@ -93,9 +93,7 @@ h1 { font-size: clamp(56px, 10vw, 104px); line-height: 1; }
 }
 .stage-large .duck { width: 230px; margin-left: -115px; }
 
-.sprite { position: absolute; }
-
-.duck-art * { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.duck * { stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
 .duck-yellow { fill: var(--duck); }
 .duck-wing { fill: var(--duck-dark); }
 .duck-beak { fill: var(--beak); }
@@ -106,29 +104,25 @@ h1 { font-size: clamp(56px, 10vw, 104px); line-height: 1; }
 .hat-band { fill: var(--beak); stroke: none; }
 .bow { fill: var(--pink); }
 
-/* The duck is reused through <use>, so its parts are switched by inherited variables */
-.eye-open { display: var(--eye-open, block); }
-.eye-panic, .eye-panic-dot { display: var(--eye-panic, none); }
-.eye-sleep { display: var(--eye-sleep, none); }
-.brow { display: var(--brow, none); }
-.extra-hat { display: var(--hat, none); }
-.extra-shades { display: var(--shades, none); }
-.extra-bowtie { display: var(--bowtie, none); }
+.extra, .eye-panic, .eye-panic-dot, .eye-sleep, .brow { display: none; }
 
-body:has(input[name="size"][value="pocket"]:checked) { --duck-scale: .55; }
-body:has(input[name="size"][value="desk"]:checked) { --duck-scale: .8; }
-body:has(input[name="size"][value="bathtub"]:checked) { --duck-scale: .95; }
-body:has(input[name="size"][value="support"]:checked) { --duck-scale: 1.08; }
+body[data-size="pocket"]  { --duck-scale: .55; }
+body[data-size="desk"]    { --duck-scale: .8; }
+body[data-size="bathtub"] { --duck-scale: .95; }
+body[data-size="support"] { --duck-scale: 1.08; }
 
-body:has(input[value="hat"]:checked) { --hat: block; }
-body:has(input[value="shades"]:checked) { --shades: block; }
-body:has(input[value="bowtie"]:checked) { --bowtie: block; }
+body.has-hat .extra-hat,
+body.has-shades .extra-shades,
+body.has-bowtie .extra-bowtie { display: block; }
 
-body:has(#mood option[value="judging"]:checked) { --brow: block; }
-body:has(#mood option[value="sleepy"]:checked) { --eye-open: none; --eye-sleep: block; }
-body:has(#mood option[value="panicked"]:checked) { --eye-open: none; --eye-panic: block; }
+body[data-mood="judging"] .brow { display: block; }
+body[data-mood="sleepy"] .eye-open { display: none; }
+body[data-mood="sleepy"] .eye-sleep { display: block; }
+body[data-mood="panicked"] .eye-open { display: none; }
+body[data-mood="panicked"] .eye-panic,
+body[data-mood="panicked"] .eye-panic-dot { display: block; }
 
-body:has(#squeak:active) .duck { animation: hop .28s ease-out; }
+body.squeaking .duck { animation: hop .28s ease-out; }
 @keyframes hop {
   40% { transform: scale(calc(var(--duck-scale, .8) * 1.08), calc(var(--duck-scale, .8) * .86)); }
   70% { transform: translateY(-10px) scale(var(--duck-scale, .8)); }
@@ -206,39 +200,6 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 6px; font-weig
 .text::placeholder { color: #6f695b; }
 .output { margin: 10px 0 0; font-weight: 700; overflow-wrap: anywhere; }
 
-/* Visually hidden, still focusable and usable from the keyboard */
-.vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  opacity: 0;
-  clip-path: inset(50%);
-}
-
-/* Messages driven by control state */
-.plate-named, .name-ok, .name-bad, .squeak-done, .squeak-now, .quote { display: none; }
-
-body:has(#duck-name:not(:placeholder-shown):valid) .plate-empty { display: none; }
-body:has(#duck-name:not(:placeholder-shown):valid) .plate-named { display: inline; }
-
-#duck-name:not(:placeholder-shown) ~ .output .name-empty { display: none; }
-#duck-name:not(:placeholder-shown):valid ~ .output .name-ok { display: inline; }
-#duck-name:not(:placeholder-shown):invalid ~ .output .name-bad { display: inline; }
-#duck-name:not(:placeholder-shown):invalid { border-color: #b3261e; background: #fff0ee; }
-
-.squeak-box:has(#squeak:focus) .squeak-idle { display: none; }
-.squeak-box:has(#squeak:focus) .squeak-done { display: inline; }
-.squeak-box:has(#squeak:active) .squeak-idle,
-.squeak-box:has(#squeak:active) .squeak-done { display: none; }
-.squeak-box:has(#squeak:active) .squeak-now { display: inline; }
-
-body:has(#mood option[value="supportive"]:checked) .q-supportive,
-body:has(#mood option[value="judging"]:checked) .q-judging,
-body:has(#mood option[value="sleepy"]:checked) .q-sleepy,
-body:has(#mood option[value="panicked"]:checked) .q-panicked { display: inline; }
-
 .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
   min-height: 46px;
@@ -267,13 +228,9 @@ body:has(#mood option[value="panicked"]:checked) .q-panicked { display: inline; 
 }
 
 /* Tabs */
-.tabs { position: relative; }
-.tablist { display: flex; gap: 4px; margin-bottom: -3px; position: relative; }
+.tablist { display: flex; gap: 4px; margin-bottom: -3px; position: relative; overflow-x: auto; }
 .tab {
   flex: 1 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 44px;
   padding: 8px 12px;
   background: var(--pond);
@@ -283,23 +240,15 @@ body:has(#mood option[value="panicked"]:checked) .q-panicked { display: inline; 
   font: 800 16px/1.2 var(--body);
   cursor: pointer;
 }
-#tab-feed:checked ~ .tablist [for="tab-feed"],
-#tab-bath:checked ~ .tablist [for="tab-bath"],
-#tab-talk:checked ~ .tablist [for="tab-talk"] { background: #fff; border-bottom-color: #fff; }
-#tab-feed:focus-visible ~ .tablist [for="tab-feed"],
-#tab-bath:focus-visible ~ .tablist [for="tab-bath"],
-#tab-talk:focus-visible ~ .tablist [for="tab-talk"] { outline: 3px solid var(--link); outline-offset: -6px; }
+.tab:focus-visible { outline-offset: -6px; }
+.tab[aria-selected="true"] { background: #fff; border-bottom-color: #fff; }
 .tabpanel {
-  display: none;
   min-height: 118px;
   padding: 14px;
   background: #fff;
   border: var(--line);
   border-radius: 0 0 10px 10px;
 }
-#tab-feed:checked ~ #panel-feed,
-#tab-bath:checked ~ #panel-bath,
-#tab-talk:checked ~ #panel-talk { display: block; }
 
 /* Link */
 .links { margin: 0; padding: 0; list-style: none; }
@@ -338,81 +287,32 @@ a:hover { background: var(--duck); color: var(--ink); }
 }
 .tip:hover .tooltip,
 .tip:focus-within .tooltip { visibility: visible; opacity: 1; }
+.tip.dismissed .tooltip { visibility: hidden; opacity: 0; }
 
-/* Data grid: rows are flex items, so CSS order can sort them */
-.sorter { position: relative; }
+/* Data grid */
 .grid-scroll { margin-bottom: 14px; overflow-x: auto; border: var(--line); border-radius: 10px; }
-.grid { display: block; width: 100%; min-width: 865px; background: #fff; }
-.grid caption { display: block; padding: 10px 14px; background: var(--paper); border-bottom: var(--line); font-weight: 800; text-align: left; }
-.grid thead { display: block; }
-.grid tbody { display: flex; flex-direction: column; }
-.grid tr {
-  display: grid;
-  grid-template-columns: minmax(170px, 1.25fr) minmax(200px, 1.5fr) 150px 175px minmax(170px, 1fr);
-}
-.grid tbody tr {
-  align-items: center;
-  order: calc(var(--key, 0) * var(--dir, 1));
-  border-top: 2px solid #e8dfc2;
-}
-.grid tbody tr:hover { background: var(--paper); }
+.grid { width: 100%; min-width: 720px; border-collapse: collapse; background: #fff; }
+.grid caption { padding: 10px 14px; background: var(--paper); border-bottom: var(--line); font-weight: 800; text-align: left; }
 .grid th { padding: 0; background: var(--duck); border-bottom: var(--line); text-align: left; }
-.grid th label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.grid th button {
+  width: 100%;
   min-height: 46px;
   padding: 8px 14px;
-  font-weight: 800;
-  line-height: 1.2;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: 800 16px/1.2 var(--body);
+  text-align: inherit;
   white-space: nowrap;
   cursor: pointer;
 }
-.grid th.n label { justify-content: flex-end; }
-.grid th label:hover { background: var(--duck-dark); }
-.grid th .to-desc { display: none; }
-.arrow::after { content: "↕"; }
-.to-desc .arrow::after { content: "▲"; }
-.grid td { padding: 10px 14px; }
+.grid th button:hover { background: var(--duck-dark); }
+.grid th button:focus-visible { outline-offset: -4px; }
+.grid th[aria-sort] { background: var(--beak); }
+.grid td { padding: 10px 14px; border-top: 2px solid #e8dfc2; }
+.grid tbody tr:first-child td { border-top: 0; }
+.grid tbody tr:hover td { background: var(--paper); }
 .grid .n { text-align: right; font-variant-numeric: tabular-nums; }
-
-.sorter:has(.dir-d:checked) { --dir: -1; }
-.sorter:has(.s1:checked) tbody tr { --key: var(--o1); }
-.sorter:has(.s2:checked) tbody tr { --key: var(--o2); }
-.sorter:has(.s3:checked) tbody tr { --key: var(--o3); }
-.sorter:has(.s4:checked) tbody tr { --key: var(--o4); }
-.sorter:has(.s5:checked) tbody tr { --key: var(--o5); }
-
-.sorter:has(.s1:checked) th:nth-child(1),
-.sorter:has(.s2:checked) th:nth-child(2),
-.sorter:has(.s3:checked) th:nth-child(3),
-.sorter:has(.s4:checked) th:nth-child(4),
-.sorter:has(.s5:checked) th:nth-child(5) { background: var(--beak); }
-
-/* After an ascending sort, the same heading offers the descending one */
-.sorter:has(#s1a:checked) [for="s1a"],
-.sorter:has(#s2a:checked) [for="s2a"],
-.sorter:has(#s3a:checked) [for="s3a"],
-.sorter:has(#s4a:checked) [for="s4a"],
-.sorter:has(#s5a:checked) [for="s5a"] { display: none; }
-.sorter:has(#s1a:checked) th [for="s1d"],
-.sorter:has(#s2a:checked) th [for="s2d"],
-.sorter:has(#s3a:checked) th [for="s3d"],
-.sorter:has(#s4a:checked) th [for="s4d"],
-.sorter:has(#s5a:checked) th [for="s5d"] { display: flex; }
-.sorter:has(#s1d:checked) [for="s1a"] .arrow::after,
-.sorter:has(#s2d:checked) [for="s2a"] .arrow::after,
-.sorter:has(#s3d:checked) [for="s3a"] .arrow::after,
-.sorter:has(#s4d:checked) [for="s4a"] .arrow::after,
-.sorter:has(#s5d:checked) [for="s5a"] .arrow::after { content: "▼"; }
-
-.sorter:has(#s0:focus-visible) caption,
-.sorter:has(.s1:focus-visible) th:nth-child(1),
-.sorter:has(.s2:focus-visible) th:nth-child(2),
-.sorter:has(.s3:focus-visible) th:nth-child(3),
-.sorter:has(.s4:focus-visible) th:nth-child(4),
-.sorter:has(.s5:focus-visible) th:nth-child(5) { outline: 3px solid var(--link); outline-offset: -4px; }
-
 .badge { display: inline-block; padding: 1px 10px; border: 2px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; }
 .free { background: var(--green); }
 .bath { background: var(--pond); }
@@ -439,5 +339,5 @@ a:hover { background: var(--duck); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .duck, .btn, .tooltip { transition: none; }
-  body:has(#squeak:active) .duck { animation: none; }
+  body.squeaking .duck { animation: none; }
 }

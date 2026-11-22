@@ -4,7 +4,7 @@ A lab work web page that shows and explains ten common UI elements, themed as a 
 
 Elements: radiobutton, checkbox, text input, tabs, button, text label, link, tooltip, dropdown list and data grid.
 
-Built with HTML and CSS only.
+Built with HTML, CSS and plain JavaScript.
 
 ## Run
 

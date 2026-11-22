@@ -1,0 +1,170 @@
+const body = document.body;
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+/* Put a copy of the shared duck into every stage */
+const duckTemplate = $("#duck-template");
+$$("[data-duck]").forEach((stage) => stage.append(duckTemplate.content.cloneNode(true)));
+
+/* Radiobutton */
+const sizeRadios = $$('input[name="size"]');
+const applySize = () => {
+  body.dataset.size = sizeRadios.find((radio) => radio.checked).value;
+};
+sizeRadios.forEach((radio) => radio.addEventListener("change", applySize));
+applySize();
+
+/* Checkbox */
+const extras = $$('input[name="extra"]');
+const applyExtras = () => {
+  extras.forEach((box) => body.classList.toggle(`has-${box.value}`, box.checked));
+};
+extras.forEach((box) => box.addEventListener("change", applyExtras));
+applyExtras();
+
+/* Text input */
+const nameInput = $("#duck-name");
+const nameOutput = $("#name-output");
+const nameplate = $("[data-duck-name]");
+const applyName = () => {
+  const name = nameInput.value.trim();
+  nameplate.textContent = name || "Unnamed Duck";
+  nameOutput.textContent = name
+    ? `Welcome aboard, ${name}.`
+    : "A duck with no name is just a bath accessory.";
+};
+nameInput.addEventListener("input", applyName);
+applyName();
+
+/* Tabs */
+const tabs = $$('[role="tab"]');
+const selectTab = (nextTab, moveFocus = false) => {
+  tabs.forEach((tab) => {
+    const selected = tab === nextTab;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+  });
+  if (moveFocus) nextTab.focus();
+};
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    const targets = {
+      ArrowRight: tabs[(index + 1) % tabs.length],
+      ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
+      Home: tabs[0],
+      End: tabs[tabs.length - 1],
+    };
+    const target = targets[event.key];
+    if (!target) return;
+    event.preventDefault();
+    selectTab(target, true);
+  });
+});
+
+/* Button */
+const squeakButton = $("#squeak");
+const resetButton = $("#squeak-reset");
+const squeakOutput = $("#squeak-output");
+let squeaks = 0;
+let audioContext;
+
+const squeakMessage = (count) => {
+  if (count >= 25) return "HR would like a word.";
+  if (count >= 10) return "Your bug is getting nervous.";
+  if (count >= 5) return "The neighbours have noticed.";
+  return "Squeak!";
+};
+
+const playSqueak = () => {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  audioContext = audioContext || new AudioEngine();
+  const now = audioContext.currentTime;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.type = "triangle";
+  oscillator.frequency.setValueAtTime(900, now);
+  oscillator.frequency.exponentialRampToValueAtTime(1700, now + 0.07);
+  oscillator.frequency.exponentialRampToValueAtTime(750, now + 0.2);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+  oscillator.connect(gain).connect(audioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.23);
+};
+
+squeakButton.addEventListener("click", () => {
+  squeaks += 1;
+  squeakOutput.textContent = `${squeakMessage(squeaks)} Total squeaks: ${squeaks}.`;
+  resetButton.disabled = false;
+  playSqueak();
+  body.classList.remove("squeaking");
+  void body.offsetWidth; // restart the hop animation on rapid clicks
+  body.classList.add("squeaking");
+});
+
+resetButton.addEventListener("click", () => {
+  squeaks = 0;
+  squeakOutput.textContent = "No squeaks yet. Suspiciously quiet.";
+  resetButton.disabled = true;
+  squeakButton.focus();
+});
+
+/* Tooltip */
+const tipWrap = $("#tip-wrap");
+const tipTrigger = $("#tip-trigger");
+const showTip = () => tipWrap.classList.remove("dismissed");
+tipWrap.addEventListener("mouseleave", showTip);
+tipTrigger.addEventListener("blur", showTip);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") tipWrap.classList.add("dismissed");
+});
+
+/* Dropdown list */
+const moodSelect = $("#mood");
+const moodOutput = $("#mood-output");
+const moodLines = {
+  supportive: "“You've got this. Probably a missing semicolon.”",
+  judging: "“You named that variable what?”",
+  sleepy: "“Wake me when the tests pass.”",
+  panicked: "“IS THAT PRODUCTION?!”",
+};
+const applyMood = () => {
+  body.dataset.mood = moodSelect.value;
+  moodOutput.textContent = moodLines[moodSelect.value];
+};
+moodSelect.addEventListener("change", applyMood);
+applyMood();
+
+/* Data grid */
+const grid = $("#duck-grid");
+const gridBody = $("tbody", grid);
+const headers = $$("th", grid);
+
+headers.forEach((header, column) => {
+  const button = $("button", header);
+  button.addEventListener("click", () => {
+    const direction = header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+    const sign = direction === "ascending" ? 1 : -1;
+    const isNumber = button.dataset.type === "number";
+    const cellText = (row) => row.cells[column].textContent.trim();
+
+    const rows = $$("tr", gridBody).sort((a, b) => {
+      const result = isNumber
+        ? Number(cellText(a)) - Number(cellText(b))
+        : cellText(a).localeCompare(cellText(b), "en");
+      return result * sign;
+    });
+    gridBody.append(...rows);
+
+    headers.forEach((other) => {
+      other.removeAttribute("aria-sort");
+      $(".arrow", other).textContent = "↕";
+    });
+    header.setAttribute("aria-sort", direction);
+    $(".arrow", header).textContent = direction === "ascending" ? "▲" : "▼";
+  });
+});
