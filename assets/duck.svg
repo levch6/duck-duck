@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -34 232 222" width="232" height="222" role="img" aria-label="Rubber duck wearing a top hat, sunglasses and a bow tie">
+  <g stroke="#1d1b16" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ffd21f" d="M30 104C20 98 14 88 16 74c14 14 32 16 50 12 18-5 34-3 46 4l58 2c20 24 8 74-50 76H72c-32-3-44-34-42-64Z"/>
+    <circle fill="#ffd21f" cx="140" cy="62" r="42"/>
+    <path fill="#ff7a1a" d="M176 50c18 0 32 6 36 15-9 13-23 16-38 11Z"/>
+    <path fill="#f2b705" d="M60 112c24-13 46-10 62 6-10 28-34 34-50 24-10-7-14-18-12-30Z"/>
+    <path fill="#ffc2d1" d="M112 104 90 91v26Zm0 0 22-13v26Z"/>
+    <circle fill="#ffc2d1" cx="112" cy="104" r="5"/>
+    <path fill="none" d="M136 49 100 43"/>
+    <rect fill="#1d1b16" x="134" y="41" width="40" height="20" rx="5"/>
+    <rect fill="#1d1b16" x="112" y="-24" width="50" height="40" rx="3"/>
+    <rect fill="#ff7a1a" stroke="none" x="112" y="4" width="50" height="9"/>
+    <rect fill="#1d1b16" x="98" y="14" width="78" height="8" rx="4"/>
+    <rect fill="#37bbd0" x="-2" y="156" width="224" height="28" rx="10"/>
+  </g>
+</svg>
