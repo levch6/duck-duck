@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Duck Desk: UI Elements</title>
-  <meta name="description" content="Ten common UI elements explained through a rubber duck debugging rental desk.">
+  <meta name="description" content="Sixteen common UI elements explained through a rubber duck debugging rental desk.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FFD21F' stroke='%231D1B16' stroke-width='8'/><path d='M60 42h32v16H60z' fill='%23FF7A1A'/><circle cx='52' cy='36' r='6' fill='%231D1B16'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
       <div>
         <p class="eyebrow">Rubber duck debugging, now with a front desk</p>
         <h1>Duck Desk</h1>
-        <p class="lead">Explain your bug to a duck. Feel slightly silly. Fix the bug. This page tours ten UI elements, and each one is a working part of the desk.</p>
+        <p class="lead">Explain your bug to a duck. Feel slightly silly. Fix the bug. This page tours sixteen UI elements, and each one is a working part of the desk.</p>
       </div>
       <figure class="hero-duck">
         <div class="stage stage-large" data-duck></div>
@@ -53,10 +53,17 @@
     </div>
   </header>
 
-  <main class="wrap cards">
+  <main class="wrap">
+  <div class="section-intro">
+    <span class="tag">Required by the lab</span>
+    <h2>The ten essentials</h2>
+    <p>The elements this lab asks for, each with a working demo and a short explanation.</p>
+  </div>
+
+  <div class="cards">
 
     <section class="card" aria-labelledby="t1">
-      <div class="card-head"><span class="num">1</span><h2 id="t1">Radiobutton</h2></div>
+      <div class="card-head"><span class="num">1</span><h3 id="t1">Radiobutton</h3></div>
       <div class="demo demo-split">
         <fieldset>
           <legend>Duck size</legend>
@@ -72,7 +79,7 @@
     </section>
 
     <section class="card" aria-labelledby="t2">
-      <div class="card-head"><span class="num">2</span><h2 id="t2">Checkbox</h2></div>
+      <div class="card-head"><span class="num">2</span><h3 id="t2">Checkbox</h3></div>
       <div class="demo demo-split">
         <fieldset>
           <legend>Duck extras</legend>
@@ -87,7 +94,7 @@
     </section>
 
     <section class="card" aria-labelledby="t3">
-      <div class="card-head"><span class="num">3</span><h2 id="t3">Text input</h2></div>
+      <div class="card-head"><span class="num">3</span><h3 id="t3">Text input</h3></div>
       <div class="demo">
         <label class="field-label" for="duck-name">Name your duck</label>
         <input class="text" id="duck-name" type="text" maxlength="24" placeholder="e.g. Sir Quacks-a-Lot" autocomplete="off" aria-describedby="name-output">
@@ -98,7 +105,7 @@
     </section>
 
     <section class="card" aria-labelledby="t4">
-      <div class="card-head"><span class="num">4</span><h2 id="t4">Tabs</h2></div>
+      <div class="card-head"><span class="num">4</span><h3 id="t4">Tabs</h3></div>
       <div class="demo">
         <div class="tablist" role="tablist" aria-label="Duck care guide">
           <button class="tab" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="true" type="button">Feeding</button>
@@ -114,7 +121,7 @@
     </section>
 
     <section class="card" aria-labelledby="t5">
-      <div class="card-head"><span class="num">5</span><h2 id="t5">Button</h2></div>
+      <div class="card-head"><span class="num">5</span><h3 id="t5">Button</h3></div>
       <div class="demo demo-split">
         <div>
           <div class="button-row">
@@ -125,12 +132,12 @@
         </div>
         <div class="stage" data-duck></div>
       </div>
-      <p class="why"><strong>What it's for:</strong> starting an action right now, such as saving, sending or, in this case, squeaking. It makes a sound, so mind your volume.</p>
+      <p class="why"><strong>What it's for:</strong> starting an action right now, such as saving, sending or, in this case, squeaking. It makes a sound, which the toggle switch in card 13 can mute.</p>
       <p class="why"><strong>Use it when:</strong> a click should do something. Reset is disabled until there is something to reset.</p>
     </section>
 
     <section class="card" aria-labelledby="t6">
-      <div class="card-head"><span class="num">6</span><h2 id="t6">Text label</h2></div>
+      <div class="card-head"><span class="num">6</span><h3 id="t6">Text label</h3></div>
       <div class="demo">
         <label class="field-label" for="ticket">Bug ticket number</label>
         <input class="text" id="ticket" type="text" placeholder="QUACK-404" autocomplete="off">
@@ -141,7 +148,7 @@
     </section>
 
     <section class="card" aria-labelledby="t7">
-      <div class="card-head"><span class="num">7</span><h2 id="t7">Link</h2></div>
+      <div class="card-head"><span class="num">7</span><h3 id="t7">Link</h3></div>
       <div class="demo">
         <ul class="links">
           <li><a href="https://en.wikipedia.org/wiki/Rubber_duck_debugging" target="_blank" rel="noopener noreferrer">Read about rubber duck debugging</a> <span class="muted">(opens in a new tab)</span></li>
@@ -153,7 +160,7 @@
     </section>
 
     <section class="card" aria-labelledby="t8">
-      <div class="card-head"><span class="num">8</span><h2 id="t8">Tooltip</h2></div>
+      <div class="card-head"><span class="num">8</span><h3 id="t8">Tooltip</h3></div>
       <div class="demo demo-tip">
         <span class="tip" id="tip-wrap">
           <button class="btn btn-quiet" id="tip-trigger" type="button" aria-describedby="tip-text">What is a quack-off?</button>
@@ -165,7 +172,7 @@
     </section>
 
     <section class="card wide" aria-labelledby="t9">
-      <div class="card-head"><span class="num">9</span><h2 id="t9">Dropdown list</h2></div>
+      <div class="card-head"><span class="num">9</span><h3 id="t9">Dropdown list</h3></div>
       <div class="demo demo-split">
         <div>
           <label class="field-label" for="mood">Duck mood</label>
@@ -184,7 +191,7 @@
     </section>
 
     <section class="card wide" aria-labelledby="t10">
-      <div class="card-head"><span class="num">10</span><h2 id="t10">Data grid</h2></div>
+      <div class="card-head"><span class="num">10</span><h3 id="t10">Data grid</h3></div>
       <div class="grid-scroll" role="region" aria-labelledby="grid-caption" tabindex="0">
         <table class="grid" id="duck-grid">
           <caption id="grid-caption">Select a heading to sort ducks.</caption>
@@ -211,6 +218,107 @@
       <p class="why"><strong>Use it when:</strong> every item has the same set of fields and people need to find or rank them.</p>
     </section>
 
+  </div>
+
+  <div class="section-intro">
+    <span class="tag">Extra credit, hopefully</span>
+    <h2>Bonus round</h2>
+    <p>Six more everyday HTML elements the desk could not live without.</p>
+  </div>
+
+  <div class="cards">
+
+    <section class="card" aria-labelledby="t11">
+      <div class="card-head"><span class="num">11</span><h3 id="t11">Textarea</h3></div>
+      <div class="demo">
+        <label class="field-label" for="bug-story">Explain your bug to the duck</label>
+        <textarea class="text textarea" id="bug-story" rows="4" maxlength="280" placeholder="So first I call the function, and then..." aria-describedby="story-count"></textarea>
+        <p class="output" id="story-count">0 / 280 characters</p>
+      </div>
+      <p class="why"><strong>What it's for:</strong> typing longer text that may span several lines, such as a comment, a message or a bug report.</p>
+      <p class="why"><strong>Use it when:</strong> the answer needs more room than one line. Keep typing and watch the progress bar in card 12.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t12">
+      <div class="card-head"><span class="num">12</span><h3 id="t12">Progress bar</h3></div>
+      <div class="demo">
+        <label class="field-label" for="fix-progress">Bug fix progress</label>
+        <progress class="progress" id="fix-progress" max="100" value="0">0%</progress>
+        <p class="output"><span id="progress-percent">0%</span> fixed. <span id="progress-message" aria-live="polite">Start explaining in card 11 and watch this fill up.</span></p>
+      </div>
+      <p class="why"><strong>What it's for:</strong> showing how much of a task is done, such as an upload, an install or a long form.</p>
+      <p class="why"><strong>Use it when:</strong> the task takes a while and its progress can be measured. If it cannot, a spinner is more honest.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t13">
+      <div class="card-head"><span class="num">13</span><h3 id="t13">Toggle switch</h3></div>
+      <div class="demo">
+        <label class="switch">
+          <input type="checkbox" role="switch" id="sound-toggle" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          Squeak sound
+        </label>
+        <p class="output" id="sound-output" aria-live="polite"></p>
+      </div>
+      <p class="why"><strong>What it's for:</strong> turning one setting on or off, with the change applied right away. Try the squeak button in card 5 with the sound on and off.</p>
+      <p class="why"><strong>Use it when:</strong> the effect is instant, like a light switch. If a choice only applies after pressing Save, a checkbox is clearer.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t14">
+      <div class="card-head"><span class="num">14</span><h3 id="t14">Slider</h3></div>
+      <div class="demo demo-split">
+        <div>
+          <label class="field-label" for="water">Pond water level</label>
+          <input class="range" type="range" id="water" min="0" max="100" step="10" value="20">
+          <p class="output"><output id="water-output" for="water">20%</output>. <span id="water-note"></span></p>
+        </div>
+        <div class="stage" data-duck></div>
+      </div>
+      <p class="why"><strong>What it's for:</strong> picking a value from a range by dragging, such as volume, brightness or, here, how wet the duck gets.</p>
+      <p class="why"><strong>Use it when:</strong> a rough value is fine and seeing the effect live helps. For an exact number, a number input is better.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t15">
+      <div class="card-head"><span class="num">15</span><h3 id="t15">Accordion</h3></div>
+      <div class="demo accordion">
+        <details name="faq" open>
+          <summary>Does the duck actually fix bugs?</summary>
+          <p>No, you do. The duck just sits there while you hear yourself explain the mistake.</p>
+        </details>
+        <details name="faq">
+          <summary>Can I rent two ducks?</summary>
+          <p>Yes, but they will argue about tabs versus spaces.</p>
+        </details>
+        <details name="faq">
+          <summary>What if the bug is in the duck?</summary>
+          <p>Then you need a second duck. See the question above.</p>
+        </details>
+      </div>
+      <p class="why"><strong>What it's for:</strong> stacking sections that open and close in place, so a long page stays short.</p>
+      <p class="why"><strong>Use it when:</strong> people need only some of the content, like answers in an FAQ. Never hide what everyone must read.</p>
+    </section>
+
+    <section class="card" aria-labelledby="t16">
+      <div class="card-head"><span class="num">16</span><h3 id="t16">Modal dialog</h3></div>
+      <div class="demo">
+        <button class="btn" id="open-dialog" type="button">Rent a duck</button>
+        <p class="output" id="dialog-output" aria-live="polite">No duck rented yet.</p>
+        <dialog class="dialog" id="rent-dialog" aria-labelledby="dialog-title">
+          <form method="dialog">
+            <h2 id="dialog-title">Rent this duck?</h2>
+            <p>The duck is yours for one debugging session. Please return it dry and emotionally intact.</p>
+            <div class="button-row">
+              <button class="btn btn-quiet" value="cancel">Cancel</button>
+              <button class="btn" value="confirm">Rent the duck</button>
+            </div>
+          </form>
+        </dialog>
+      </div>
+      <p class="why"><strong>What it's for:</strong> a window on top of the page that asks for a decision. The page behind it is blocked until you answer or press Esc.</p>
+      <p class="why"><strong>Use it when:</strong> the user must confirm something important. Use it sparingly, because nobody likes being interrupted.</p>
+    </section>
+
+  </div>
   </main>
 
   <footer class="footer">

@@ -6,7 +6,7 @@
 
 **Explain your bug to a duck. Feel slightly silly. Fix the bug.**
 
-A lab work page that shows and explains ten common UI elements,<br>
+A lab work page that shows and explains sixteen common UI elements,<br>
 themed as a rubber duck debugging rental desk.
 
 [**Open the website →**](https://levch6.github.io/duck-duck/)
@@ -24,7 +24,7 @@ themed as a rubber duck debugging rental desk.
 
 ## What's inside
 
-Every element is a working part of the desk, and every card explains what the element is for and when to use it.
+Every element is a working part of the desk, and every card explains what the element is for and when to use it. Elements 1 to 10 are the ones the lab asks for, and 11 to 16 are a bonus round.
 
 | # | Element | What it does on the page |
 |:-:|---|---|
@@ -38,6 +38,12 @@ Every element is a working part of the desk, and every card explains what the el
 | 8 | Tooltip | Explains what a quack-off is, on hover or focus |
 | 9 | Dropdown list | Changes the duck's mood and facial expression |
 | 10 | Data grid | Sorts the duck roster by any column |
+| 11 | Textarea | Lets you explain your bug to the duck at length |
+| 12 | Progress bar | Fills up as you explain, until the bug is "fixed" |
+| 13 | Toggle switch | Turns the squeak sound on or off |
+| 14 | Slider | Raises and lowers the pond water |
+| 15 | Accordion | Opens answers in a tiny duck FAQ |
+| 16 | Modal dialog | Asks you to confirm a duck rental |
 
 ## Run locally
 
@@ -50,7 +56,7 @@ git clone https://github.com/levch6/duck-duck.git
 ## Project structure
 
 ```text
-index.html   page markup and the ten demos
+index.html   page markup and the sixteen demos
 style.css    flat duck theme and layout
 script.js    interactions: duck state, squeaks, tabs, sorting
 assets/      images for this README

@@ -67,6 +67,7 @@ tabs.forEach((tab, index) => {
 const squeakButton = $("#squeak");
 const resetButton = $("#squeak-reset");
 const squeakOutput = $("#squeak-output");
+const soundToggle = $("#sound-toggle");
 let squeaks = 0;
 let audioContext;
 
@@ -78,6 +79,7 @@ const squeakMessage = (count) => {
 };
 
 const playSqueak = () => {
+  if (!soundToggle.checked) return;
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   if (!AudioEngine) return;
   audioContext = audioContext || new AudioEngine();
@@ -167,4 +169,73 @@ headers.forEach((header, column) => {
     header.setAttribute("aria-sort", direction);
     $(".arrow", header).textContent = direction === "ascending" ? "▲" : "▼";
   });
+});
+
+/* Textarea and progress bar */
+const story = $("#bug-story");
+const storyCount = $("#story-count");
+const fixProgress = $("#fix-progress");
+const progressPercent = $("#progress-percent");
+const progressMessage = $("#progress-message");
+const STORY_GOAL = 200; // characters of explaining until the bug is "fixed"
+
+const progressNote = (percent) => {
+  if (percent >= 100) return "Bug fixed! The duck takes full credit.";
+  if (percent >= 60) return "Wait, say that last part again...";
+  if (percent > 0) return "Hmm. Go on.";
+  return "Start explaining in card 11 and watch this fill up.";
+};
+
+const applyStory = () => {
+  const length = story.value.length;
+  const percent = Math.min(100, Math.round((length / STORY_GOAL) * 100));
+  storyCount.textContent = `${length} / ${story.maxLength} characters`;
+  fixProgress.value = percent;
+  fixProgress.textContent = `${percent}%`;
+  progressPercent.textContent = `${percent}%`;
+  const note = progressNote(percent);
+  if (progressMessage.textContent !== note) progressMessage.textContent = note; // announce only real changes
+};
+story.addEventListener("input", applyStory);
+applyStory();
+
+/* Toggle switch */
+const soundOutput = $("#sound-output");
+const applySound = () => {
+  soundOutput.textContent = soundToggle.checked
+    ? "Sound is on. The neighbours have been warned."
+    : "Sound is off. The squeaks are silent but still deeply felt.";
+};
+soundToggle.addEventListener("change", applySound);
+applySound();
+
+/* Slider */
+const water = $("#water");
+const waterOutput = $("#water-output");
+const waterNote = $("#water-note");
+const applyWater = () => {
+  const level = Number(water.value);
+  body.style.setProperty("--water-h", `${14 + level * 0.6}px`);
+  waterOutput.textContent = `${level}%`;
+  if (level === 0) waterNote.textContent = "Bone dry. The duck is not amused.";
+  else if (level <= 30) waterNote.textContent = "Comfortable paddling depth.";
+  else if (level <= 70) waterNote.textContent = "Rising tide. The duck stays calm.";
+  else waterNote.textContent = "Ducks float, so this is fine. Probably.";
+};
+water.addEventListener("input", applyWater);
+applyWater();
+
+/* Modal dialog */
+const rentDialog = $("#rent-dialog");
+const openDialogButton = $("#open-dialog");
+const dialogOutput = $("#dialog-output");
+openDialogButton.addEventListener("click", () => {
+  rentDialog.returnValue = "";
+  rentDialog.showModal();
+});
+rentDialog.addEventListener("close", () => {
+  const duck = nameInput.value.trim() || "Your duck";
+  dialogOutput.textContent = rentDialog.returnValue === "confirm"
+    ? `${duck} is rented. Please return it by Friday.`
+    : "Rental cancelled. The duck pretends not to mind.";
 });
