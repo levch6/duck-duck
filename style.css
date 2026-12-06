@@ -133,7 +133,7 @@ body.squeaking .duck { animation: hop .28s ease-out; }
 main { padding-block: 48px 64px; }
 .section-intro { margin-bottom: 24px; }
 .cards + .section-intro { margin-top: 64px; }
-.section-intro h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.05; }
+.section-intro h2 { font-size: clamp(34px, 5vw, 48px); line-height: 1.05; scroll-margin-top: 24px; }
 .section-intro p { margin: 6px 0 0; font-size: 18px; color: var(--muted); }
 .tag {
   display: inline-block;
@@ -433,8 +433,64 @@ textarea.text { display: block; min-height: 124px; line-height: 1.4; resize: ver
 .dialog p { margin: 0 0 20px; }
 .dialog .button-row { justify-content: flex-end; }
 
-.footer { padding: 20px 0; background: var(--ink); color: var(--paper); }
-.footer p { margin-block: 0; }
+/* Footer */
+.footer { padding-bottom: 24px; background: var(--ink); color: var(--paper); }
+.footer p { margin: 0; }
+
+.footer-pond { position: relative; height: 80px; background: var(--paper); }
+.footer-pond::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 30px;
+  background: var(--water);
+  border-top: var(--line);
+}
+.footer-duck {
+  position: absolute;
+  right: max(24px, calc((100% - 1120px) / 2 + 40px));
+  bottom: 6px;
+  width: 150px;
+  height: 140px;
+  --duck-scale: .8; /* keeps its size fixed, but still wears the chosen extras */
+  animation: bob 3.2s ease-in-out infinite;
+}
+.footer-duck .duck { width: 140px; margin-left: -70px; bottom: 0; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 40px;
+}
+.footer .footer-title { margin-bottom: 12px; color: var(--duck); font: 400 40px/1 var(--display); }
+.footer-brand p:not(.footer-title) { max-width: 36ch; color: #e9e1c6; }
+.footer-heading {
+  margin: 0 0 12px;
+  color: var(--duck);
+  font: 800 14px/1.2 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.footer-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.footer-list strong { color: var(--duck); font-variant-numeric: tabular-nums; }
+.footer a { color: var(--paper); }
+.footer a:hover { background: var(--duck); color: var(--ink); }
+.footer :focus-visible { outline-color: var(--duck); }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 2px dashed #6f695b;
+  color: #cfc6a8;
+  font-size: 15px;
+}
 
 @media (max-width: 820px) {
   body { font-size: 16px; }
@@ -446,6 +502,9 @@ textarea.text { display: block; min-height: 124px; line-height: 1.4; resize: ver
   .cards { gap: 22px; }
   .cards + .section-intro { margin-top: 44px; }
   .card { padding: 16px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 24px; padding-top: 32px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-duck { right: 16px; }
 }
 
 @media (max-width: 480px) {
@@ -456,5 +515,6 @@ textarea.text { display: block; min-height: 124px; line-height: 1.4; resize: ver
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .duck, .btn, .tooltip, .stage::after, .switch-track, .switch-track::after { transition: none; }
+  .footer-duck { animation: none; }
   body.squeaking .duck { animation: none; }
 }

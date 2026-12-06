@@ -5,6 +5,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 /* Put a copy of the shared duck into every stage */
 const duckTemplate = $("#duck-template");
 $$("[data-duck]").forEach((stage) => stage.append(duckTemplate.content.cloneNode(true)));
+$("#ducks-on-duty").textContent = $$("svg.duck").length;
 
 /* Radiobutton */
 const sizeRadios = $$('input[name="size"]');
@@ -68,6 +69,7 @@ const squeakButton = $("#squeak");
 const resetButton = $("#squeak-reset");
 const squeakOutput = $("#squeak-output");
 const soundToggle = $("#sound-toggle");
+const footerSqueaks = $("#footer-squeaks");
 let squeaks = 0;
 let audioContext;
 
@@ -101,6 +103,7 @@ const playSqueak = () => {
 squeakButton.addEventListener("click", () => {
   squeaks += 1;
   squeakOutput.textContent = `${squeakMessage(squeaks)} Total squeaks: ${squeaks}.`;
+  footerSqueaks.textContent = squeaks;
   resetButton.disabled = false;
   playSqueak();
   body.classList.remove("squeaking");
@@ -110,6 +113,7 @@ squeakButton.addEventListener("click", () => {
 
 resetButton.addEventListener("click", () => {
   squeaks = 0;
+  footerSqueaks.textContent = squeaks;
   squeakOutput.textContent = "No squeaks yet. Suspiciously quiet.";
   resetButton.disabled = true;
   squeakButton.focus();

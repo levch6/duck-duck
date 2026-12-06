@@ -39,7 +39,7 @@
     </svg>
   </template>
 
-  <header class="hero">
+  <header class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Rubber duck debugging, now with a front desk</p>
@@ -56,7 +56,7 @@
   <main class="wrap">
   <div class="section-intro">
     <span class="tag">Required by the lab</span>
-    <h2>The ten essentials</h2>
+    <h2 id="essentials">The ten essentials</h2>
     <p>The elements this lab asks for, each with a working demo and a short explanation.</p>
   </div>
 
@@ -222,7 +222,7 @@
 
   <div class="section-intro">
     <span class="tag">Extra credit, hopefully</span>
-    <h2>Bonus round</h2>
+    <h2 id="bonus">Bonus round</h2>
     <p>Six more everyday HTML elements the desk could not live without.</p>
   </div>
 
@@ -322,7 +322,39 @@
   </main>
 
   <footer class="footer">
-    <p class="wrap">Lab work: UI elements. No ducks were harmed, though several were deeply disappointed by this code.</p>
+    <div class="footer-pond" aria-hidden="true">
+      <div class="footer-duck" data-duck></div>
+    </div>
+
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">Duck Desk</p>
+        <p>Rubber duck debugging, now with a front desk. Explain the bug, blame the duck, ship the fix.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="footer-heading">Jump to</h2>
+        <ul class="footer-list">
+          <li><a href="#essentials">The ten essentials</a></li>
+          <li><a href="#bonus">Bonus round</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Desk status</h2>
+        <ul class="footer-list">
+          <li>Ducks on duty: <strong id="ducks-on-duty">7</strong></li>
+          <li>Squeaks this visit: <strong id="footer-squeaks">0</strong></li>
+          <li>Open until the bug is fixed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>Lab work: UI elements. No ducks were harmed, though several were deeply disappointed by this code.</p>
+      <a href="https://github.com/levch6/duck-duck" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
   </footer>
 
   <script src="script.js"></script>
