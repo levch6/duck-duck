@@ -45,6 +45,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; }
 .eyebrow { margin: 0 0 6px; font-weight: 800; }
 h1 { font-size: clamp(56px, 10vw, 104px); line-height: 1; }
 .lead { max-width: 56ch; margin: 16px 0 0; font-size: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-note { min-height: 1.5em; max-width: 56ch; margin: 14px 0 0; font-weight: 800; }
+
+a.btn { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+.btn.btn-dark { background: var(--ink); color: var(--duck); }
+.btn.btn-dark:hover { background: #3a362c; }
 .hero-duck { margin: 0; position: relative; }
 .nameplate {
   position: absolute;

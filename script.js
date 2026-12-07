@@ -243,3 +243,46 @@ rentDialog.addEventListener("close", () => {
     ? `${duck} is rented. Please return it by Friday.`
     : "Rental cancelled. The duck pretends not to mind.";
 });
+
+/* Surprise me: randomise the duck through the real controls */
+const surpriseButton = $("#surprise");
+const surpriseOutput = $("#surprise-output");
+const duckNames = [
+  "Lady Lint", "Captain Null", "Ducktor Debug", "Count Recursion", "Baron von Breakpoint",
+  "Admiral Semicolon", "Professor Pond", "Quackers", "Sir Stack-a-Lot", "Duchess of Undefined",
+];
+const sizeWords = { pocket: "pocket-sized", desk: "desk-sized", bathtub: "bathtub-sized", support: "emotional-support-sized" };
+const extraWords = { hat: "a top hat", shades: "sunglasses", bowtie: "a bow tie" };
+const moodWords = { supportive: "feeling supportive", judging: "quietly judging you", sleepy: "very sleepy", panicked: "slightly panicking" };
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+const listWords = (words) => {
+  if (words.length < 2) return words.join("");
+  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+};
+
+surpriseButton.addEventListener("click", () => {
+  const name = pick(duckNames.filter((candidate) => candidate !== nameInput.value.trim()));
+  nameInput.value = name;
+  nameInput.dispatchEvent(new Event("input"));
+
+  const size = pick(sizeRadios);
+  size.checked = true;
+  size.dispatchEvent(new Event("change"));
+
+  extras.forEach((box) => {
+    box.checked = Math.random() < 0.5;
+    box.dispatchEvent(new Event("change"));
+  });
+
+  moodSelect.value = pick([...moodSelect.options]).value;
+  moodSelect.dispatchEvent(new Event("change"));
+
+  const worn = extras.filter((box) => box.checked).map((box) => extraWords[box.value]);
+  const outfit = worn.length ? `wearing ${listWords(worn)}` : "wearing nothing but confidence";
+  surpriseOutput.textContent = `Meet ${name}: ${sizeWords[size.value]}, ${outfit}, ${moodWords[moodSelect.value]}.`;
+
+  body.classList.remove("squeaking");
+  void body.offsetWidth; // replay the hop
+  body.classList.add("squeaking");
+});
